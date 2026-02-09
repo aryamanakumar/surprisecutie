@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Amairaa 💖</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.container {
+  background: white;
+  padding: 35px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+  max-width: 550px;
+  width: 90%;
+  position: relative;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+h1 {
+  color: #e60073;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 14px 30px;
+  font-size: 16px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 8px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Yes button default animation */
+#yesBtn {
+  background: #ff4d6d;
+  color: white;
+  transition: transform 0.3s ease;
+}
+
+#noBtn {
+  background: #eee;
+  color: #333;
+  position: absolute;
+  z-index: 2;
+}
+
+.hidden { display: none; }
+
+.gift-buttons button {
+  background: #ff4d6d;
+  color: white;
+  width: 100%;
+  margin: 6px 0;
+}
+
+video {
+  max-width: 100%;
+  height: auto;
+  border-radius: 20px;
+  margin-top: 15px;
+}
+
+.message {
+  font-size: 16px;
+  color: #444;
+  margin: 20px 0;
+  line-height: 1.6;
+  text-align: left;
+  opacity: 0;
+  transition: opacity 2s ease-in;
+}
+
+.message.show {
+  opacity: 1;
+}
+
+.bouquet {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.flower {
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle, #ff4d6d 40%, #b3003b);
+  border-radius: 50%;
+  margin: 6px;
+  animation: bloom 2s infinite ease-in-out;
+}
+
+.flower:nth-child(2){animation-delay:.3s}
+.flower:nth-child(3){animation-delay:.6s}
+.flower:nth-child(4){animation-delay:.9s}
+.flower:nth-child(5){animation-delay:1.2s}
+
+@keyframes bloom {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+.heart {
+  position: absolute;
+  font-size: 22px;
+  color: #ff4d6d;
+  animation: floatUp linear infinite;
+  z-index: 0;
+  user-select: none;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(1); opacity: 1; }
+  100% { transform: translateY(-20px) scale(1.5); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="apocalypse.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+
+  <!-- Question -->
+  <div id="question">
+    <h1>Amairaa, will you be my Valentine? 💘</h1>
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😢</button>
+  </div>
+
+  <!-- Gift selection -->
+  <div id="giftSelect" class="hidden">
+    <h1>Choose your gift 🎁</h1>
+    <div class="gift-buttons">
+      <button onclick="showGift('gift1')">🎁 Gift 1</button>
+      <button onclick="showGift('gift2')">🎥 Gift 2</button>
+      <button onclick="showGift('gift3')">🌸 Hidden Gift</button>
+    </div>
+  </div>
+
+  <!-- Gift 1: Message -->
+  <div id="gift1" class="hidden">
+    <h1>For you ❤️</h1>
+    <div class="message" id="messageText">
+      amairu i don’t even know where to start baby. i am the most grateful person in the world to have a girl like you by my side, someone who always supports me, always shows me love, someone who’s always there for me and someone who truly cares for me. you’re hands down the best thing that has ever happened to me. in 4 years you’ve made me a better person, you’ve taught me what real love is. we’ve seen each other grow, not only as a person but in our relationship as well. i know things aren’t the best between us but we’ll get through it. i’m never gonna lose you i know for a fact that you’re made for me and i will die right next to you. i miss you, i miss your touch, i miss the way you used to look into my eyes, i miss how it felt being and lying down in your arms. i’m always gonna keep you safe and happy. i am really proud of you. everything that has happened this year, you haven’t given up. you’ve proven your worth every step of the way and there’s no one else who’s more proud. i’ve seen you struggle everyday with almost everything and i’ve seen you come out on top every time. that’s just one of the things i love about you. you’re the most beautiful girl in the world with the prettiest eyes that made me fall in love with you and the cutest smile that stole my heart. happy valentines day my love. i’m sorry i’m not with you :(. i miss you so much beautiful.
+    </div>
+    <button onclick="backToGifts()">🔙 Back to Gifts</button>
+  </div>
+
+  <!-- Gift 2: Video -->
+  <div id="gift2" class="hidden">
+    <h1>A little video 🎥</h1>
+    <video controls>
+      <source src="amairaa-video.mp4" type="video/mp4">
+    </video>
+    <button onclick="backToGifts()">🔙 Back to Gifts</button>
+  </div>
+
+  <!-- Gift 3: Bouquet -->
+  <div id="gift3" class="hidden">
+    <h1>A bouquet just for you 🌸</h1>
+    <div class="bouquet">
+      <div class="flower"></div>
+      <div class="flower"></div>
+      <div class="flower"></div>
+      <div class="flower"></div>
+      <div class="flower"></div>
+    </div>
+    <button onclick="backToGifts()">🔙 Back to Gifts</button>
+  </div>
+
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const bgMusic = document.getElementById("bgMusic");
+const messageText = document.getElementById("messageText");
+
+// Play music and show gifts when Yes is clicked
+yesBtn.addEventListener("click", () => {
+  document.getElementById("question").classList.add("hidden");
+  document.getElementById("giftSelect").classList.remove("hidden");
+  bgMusic.play();
+});
+
+// Dodge No button inside container
+function dodgeNo() {
+  const padding = 10;
+  const containerRect = document.querySelector(".container").getBoundingClientRect();
+  const maxX = containerRect.width - noBtn.offsetWidth - padding;
+  const maxY = containerRect.height - noBtn.offsetHeight - padding;
+  const rect = noBtn.getBoundingClientRect();
+  const currentX = rect.left - containerRect.left;
+  const currentY = rect.top - containerRect.top;
+  let newX, newY;
+  do {
+    newX = Math.random() * maxX;
+    newY = Math.random() * maxY;
+  } while(Math.abs(newX - currentX) < 50 && Math.abs(newY - currentY) < 50);
+  noBtn.style.left = newX + "px";
+  noBtn.style.top = newY + "px";
+
+  // Grow & shake Yes button slightly
+  yesBtn.style.transform = "scale(1.15)";
+  setTimeout(() => yesBtn.style.transform = "scale(1)", 300);
+}
+
+// Initialize No button
+function initNoPosition() {
+  const containerRect = document.querySelector(".container").getBoundingClientRect();
+  noBtn.style.left = (containerRect.width / 2 + 60) + "px";
+  noBtn.style.top = (containerRect.height / 2) + "px";
+}
+
+initNoPosition();
+noBtn.addEventListener("mouseenter", dodgeNo);
+
+// Show gift
+function showGift(giftId) {
+  document.getElementById("giftSelect").classList.add("hidden");
+  document.getElementById(giftId).classList.remove("hidden");
+
+  // Fade in message if Gift 1
+  if(giftId === 'gift1') {
+    setTimeout(() => messageText.classList.add("show"), 50);
+  }
+
+  if(giftId === 'gift2') bgMusic.pause();
+}
+
+// Back to gifts
+function backToGifts() {
+  document.getElementById("gift1").classList.remove("show");
+  document.getElementById("gift1").classList.add("hidden");
+  document.getElementById("gift2").classList.add("hidden");
+  document.getElementById("gift3").classList.add("hidden");
+  document.getElementById("giftSelect").classList.remove("hidden");
+  bgMusic.play();
+}
+
+// Hearts in background
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.textContent = '❤️';
+  heart.style.left = Math.random() * window.innerWidth + 'px';
+  heart.style.fontSize = (10 + Math.random() * 20) + 'px';
+  heart.style.animationDuration = (3 + Math.random() * 5) + 's';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
